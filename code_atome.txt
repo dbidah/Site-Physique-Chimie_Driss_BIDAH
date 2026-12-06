@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Code Python - Atome</title>
+
+<style>
+
+body{
+    background:#0f172a;
+    color:#e2e8f0;
+    font-family:Consolas, monospace;
+    padding:40px;
+}
+
+h1{
+    text-align:center;
+    color:white;
+    margin-bottom:30px;
+}
+
+.code{
+    background:#111827;
+    border-radius:15px;
+    padding:25px;
+    overflow-x:auto;
+    border:1px solid #334155;
+}
+
+pre{
+    margin:0;
+}
+
+.btn{
+    display:inline-block;
+    margin-top:30px;
+    padding:12px 25px;
+    background:#2563eb;
+    color:white;
+    text-decoration:none;
+    border-radius:10px;
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>Code Python : Structure de l'atome</h1>
+
+<div class="code">
+
+<pre><code>
+# Coller ici votre code Python complet
+
+print("Structure de l'atome")
+</code></pre>
+
+</div>
+
+<a class="btn" href="atomes.html">
+← Retour
+</a>
+
+</body>
+</html>
