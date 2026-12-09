@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<title>Exercice Python - Atome</title>
+
+<style>
+
+window.onload = function(){
+
+ document.getElementById("btnTelecharger").disabled = true;
+
+}
+
+body{
+    background:#0f172a;
+    color:white;
+    font-family:Consolas, monospace;
+    padding:30px;
+}
+
+.container{
+    max-width:1000px;
+    margin:auto;
+}
+
+h1{
+    text-align:center;
+    margin-bottom:20px;
+}
+
+.consigne{
+    background:#1e293b;
+    padding:20px;
+    border-radius:10px;
+    margin-bottom:25px;
+    line-height:1.8;
+}
+
+.code{
+    background:#111827;
+    padding:25px;
+    border-radius:10px;
+    border:1px solid #374151;
+
+    height:450px;
+    overflow-y:auto;
+}
+
+.ligne{
+    margin:8px 0;
+}
+
+input{
+    width:250px;
+    padding:6px;
+    font-family:Consolas, monospace;
+    font-size:15px;
+}
+
+.zone-boutons{
+    display:flex;
+    justify-content:space-between;
+    position:sticky;
+    bottom:0;
+    background:#0f172a;
+    padding:15px 0;
+    margin-top:15px;
+}
+
+button{
+    margin-top:25px;
+    padding:12px 25px;
+    border:none;
+    border-radius:8px;
+    background:#2563eb;
+    color:white;
+    cursor:pointer;
+    font-size:16px;
+}
+
+button:hover{
+    background:#1d4ed8;
+}
+
+button:disabled{
+    background:#6b7280;
+    cursor:not-allowed;
+    opacity:0.6;
+}
+#resultat{
+    margin-top:25px;
+    padding:15px;
+    border-radius:10px;
+    font-weight:bold;
+}
+
+.succes{
+    background:#14532d;
+}
+
+.erreur{
+    background:#7f1d1d;
+}
+
+.correction{
+    background:#1e293b;
+    margin-top:20px;
+    padding:20px;
+    border-radius:10px;
+}
+
+.code::-webkit-scrollbar{
+    width:10px;
+}
+
+.code::-webkit-scrollbar-track{
+    background:#0f172a;
+}
+
+.code::-webkit-scrollbar-thumb{
+    background:#2563eb;
+    border-radius:5px;
+}
+
+.code::-webkit-scrollbar-thumb:hover{
+    background:#1d4ed8;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>⚛️ Exercice Python : Structure de l'atome</h1>
+
+<div class="consigne">
+Complétez ces informations afin de fournir au code Python les données nécessaires à son exécution, puis cliquez sur
+<b>Valider mes réponses</b>.
+<br>
+Vous disposez de <b>3 essais</b> maximum. Après le troisième essai, la correction sera affichée.
+</div>
+<!-- Constitution de l'atome -->
+<div class="code">
+<h>Par quelles lettres désigne-t-on le nombre de chacune des particules ci-dessous ?</h>
+<div class="ligne">
+Nombre de protons d'un atome : <input id="rep1">
+</div>
+<div class="ligne">
+Nombre de nucléons d'un atome : <input id="rep2">
+</div>
+<div class="ligne">
+Nombre de neutrons de l'atome : <input id="rep3">
+</div>
+<div class="ligne">
+Nombre d'électrons de l'atome : <input id="rep4">
+</div>
+<!-- Masse de l'atome -->
+<h>Exprimer les masses ci-dessous en fonction de mp:masse(proton), mn:masse(neutron) et me:masse(électron) :</h>
+<div class="ligne">
+ Masse du noyau : <input id="rep5">
+</div>
+<div class="ligne">
+ Masse de l'atome : <input id="rep6">
+</div>
+<!-- Charge de l'atome -->
+<h>Exprimer les charges des particules ci-dessous en fonction de la charge élémentaire notée e :</h>
+<div class="ligne">
+ Charge d'un proton : <input id="rep7">
+</div>
+<div class="ligne">
+ Charge d'un neutron : <input id="rep8">
+</div>
+<div class="ligne">
+ Charge d'un électron : : <input id="rep9">
+</div>
+<div class="ligne">
+ En déduire la charge du noyau : <input id="rep10">
+</div>
+<div class="ligne">
+ En déduire la charge de l'atome : <input id="rep11">
+</div>
+</div>
+<div class="zone-boutons">
+    <button onclick="verifier()">
+        Valider mes réponses
+    </button>
+    <button id="btnTelecharger"
+            disabled
+            onclick="telechargerCode()">
+        Télécharger le code
+    </button>
+</div>
+
+
+<div id="resultat"></div>
+
+<div id="correction"></div>
+</div>
+
+<script>
+localStorage.removeItem("atomeValide");
+localStorage.removeItem("atomeTelecharge");
+let essais = 0;
+function nettoyer(chaine){
+    return chaine
+        .replace(/\s+/g,'')
+        .toLowerCase();
+}
+function verifier(){
+    essais++;
+    const rep1 =
+        nettoyer(
+        document.getElementById("rep1").value);
+    const rep2 =
+        nettoyer(
+        document.getElementById("rep2").value);
+    const rep3 =
+        nettoyer(
+        document.getElementById("rep3").value);
+    const rep4 =
+        nettoyer(
+        document.getElementById("rep4").value);
+    const rep5 =
+        nettoyer(
+        document.getElementById("rep5").value);
+    const rep6 =
+        nettoyer(
+        document.getElementById("rep6").value);
+    const rep7 =
+        nettoyer(
+        document.getElementById("rep7").value);
+    const rep8 =
+        nettoyer(
+        document.getElementById("rep8").value);
+    const rep9 =
+        nettoyer(
+        document.getElementById("rep9").value);
+    const rep10 =
+        nettoyer(
+        document.getElementById("rep10").value);
+    const rep11 =
+        nettoyer(
+        document.getElementById("rep11").value);
+    
+let erreurs = [];
+if(rep1 !== "z"){
+    erreurs.push("Question 1");
+}
+if(rep2 !== "a"){
+    erreurs.push("Question 2");
+}
+if(rep3 !== "a-z"){
+    erreurs.push("Question 3");
+}
+if(rep4 !== "z"){
+    erreurs.push("Question 4");
+}
+if(rep5 !== "z*mp+(a-z)*mn"){
+    erreurs.push("Question 5");
+}
+if(rep6 !== "z*mp+(a-z)*mn+z*me"){
+    erreurs.push("Question 6");
+}
+if(rep7 !== "e"){
+    erreurs.push("Question 7");
+}
+if(rep8 !== "0"){
+    erreurs.push("Question 8");
+}
+if(rep9 !== "-e"){
+    erreurs.push("Question 9");
+}
+if(rep10 !== "z*e"){
+    erreurs.push("Question 10");
+}
+if(rep11 !== "z*e+z*-e"){
+    erreurs.push("Question 11");
+}
+
+const score = 11 - erreurs.length;
+
+    let resultat =
+        document.getElementById("resultat");
+
+if(erreurs.length === 0){
+
+ resultat.innerHTML =
+"✅ Félicitations ! Toutes les réponses sont correctes."
++ "<br><br>Le bouton « Télécharger le code » est maintenant disponible.";
+}
+
+    let reste = 3 - essais;
+
+    if(essais < 3){
+
+        resultat.className="erreur";
+
+        resultat.innerHTML =
+        "❌ Certaines réponses sont incorrectes : "
+        + erreurs.join(", ")
+        + "<br>Essai "
+        + essais
+        + " sur 3."
+        + "<br>Il vous reste "
+        + reste
+        + " tentative(s).";
+
+    }
+    else{
+	localStorage.setItem("atomeValide","oui");
+        resultat.className="erreur";
+
+        resultat.innerHTML =
+	"❌ Trois essais utilisés."
+	+ "<br><br>Votre score : <b>"
+	+ score
+	+ " / 11</b>";
+
+	document.getElementById("btnTelecharger").disabled = false;
+
+        document.getElementById("correction")
+        .innerHTML =
+
+        `<div class="correction">
+
+        <h3>Correction</h3>
+
+<pre>
+1. Nombre de protons : Z
+2. Nombre de nucléons : A
+3. Nombre de neutrons : A - Z
+4. Nombre d'électrons :  Z
+5. Masse du noyau : Z*mp+(A-Z)*mn
+6. Masse de l'atome : Z*mp+(A-Z)*mn+Z*me
+7. Charge du proton : e
+8. Charge du neutron : 0
+9. Charge de l'électron : -e
+10. Charge du noyau :  Z*e
+11. Charge de l'atome :  Z*e+Z*-e
+
+        </div>`;
+
+    }
+}
+window.onload = function(){
+
+ document.getElementById("btnTelecharger").disabled = true;
+
+}
+
+function telechargerCode() {
+
+ const a = document.createElement("a");
+
+ a.href = "atome.py";
+
+ a.download = "atome.py";
+
+ document.body.appendChild(a);
+
+ a.click();
+
+ document.body.removeChild(a);
+
+ localStorage.setItem("atomeTelecharge","oui");
+
+window.location.href = "telechargement_atome.html";
+
+}
+
+
+</script>
+
+</body>
+</html>
