@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Bilan</title>
+
+<style>
+body{
+    font-family:Arial,sans-serif;
+    background:#4065A4;
+    text-align:center;
+    padding:30px;
+}
+
+.carte{
+    background:white;
+    max-width:700px;
+    margin:auto;
+    padding:30px;
+    border-radius:15px;
+}
+
+h1{
+    color:#3d00ff;
+}
+
+#score{
+    font-size:30px;
+    font-weight:bold;
+    margin:20px;
+}
+
+#appreciation{
+    font-size:24px;
+    color:green;
+}
+
+.retenue{
+    text-align:left;
+    margin-top:30px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="carte">
+
+<h1>Bilan de l'activité</h1>
+
+<div id="score"></div>
+
+<div id="appreciation"></div>
+
+<div class="retenue">
+
+<h2>À retenir</h2>
+
+<p>
+• En série : Req = R1 + R2 + R3
+</p>
+
+<p>
+• En dérivation :
+1/Req = 1/R1 + 1/R2 + 1/R3
+</p>
+
+<p>
+• La résistance équivalente dépend du type d'association.
+</p>
+
+<p>
+• L'ohmmètre permet de mesurer directement Req.
+</p>
+
+</div>
+<script>
+let s1 = parseInt(localStorage.getItem("montage1Score")) || 0;
+let s2 = parseInt(localStorage.getItem("montage2Score")) || 0;
+let s3 = parseInt(localStorage.getItem("montage3Score")) || 0;
+let s4 = parseInt(localStorage.getItem("montage4Score")) || 0;
+/* Barème :
+   Montage 1 : /2
+   Montage 2 : /2
+   Montage 3 : /3
+   Montage 4 : /3
+*/
+let score = (s1 * 2) + (s2 * 2) + (s3 * 3) + (s4 * 3);
+document.getElementById("score").innerHTML =
+"Score obtenu : " + score + " / 10";
+let appreciation = "";
+if(score === 10){
+ appreciation = "🏆 Excellent : toutes les compétences sont acquises.";
+}
+else if(score >= 8){
+ appreciation = "✅ Bien.";
+}
+else if(score >= 6){
+ appreciation = "🙂 Assez bien.";
+}
+else if(score === 5){
+ appreciation = "⚠ Moyen. Quelques révisions sont nécessaires.";
+}
+else{
+ appreciation = "❌ Résultats insuffisants. Activité à refaire.";
+}
+document.getElementById("appreciation").innerHTML =
+appreciation;
+</script>
+
+</div>

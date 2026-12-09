@@ -1,0 +1,59 @@
+Installer python 3.15 sur ce lien : https://www.python.org/downloads/
+ou à l'aide de fichier setup dans le dossier Site Web
+Pendant l'installation cochez obligatoirement : Add Python to PATH
+Pour installer Streamlit, dans shell taper : pip install streamlit
+ouvrir : https://share.streamlit.io/
+seconnecter : yahoo.fr et #Code*
+
+Pour lancer l'application app.py à partir du dossier site web sur le PC :
+touche window + R
+cd "C:\Users\Driss\Site Web"
+py -3.15 -m streamlit run app.py
+
+Pour lancer une simulation à partir du dossier site web sur le PC :
+touche window + R
+
+py -3.15 -m streamlit run Loi_Ohm_CC.py
+py -3.15 -m streamlit run calcul_req.py
+py -3.15 -m streamlit run Courant_electrique.py
+
+Pour modifier un fichier sur le site web : 
+Ouvrir : https://literate-sniffle-6vw494p76gxvhr599.github.dev/
+Cliquer dans la fenêtre de gauche sur le fichier à modifier
+Le fichier s'affiche dans la fenêtre pricipale : Modifier le
+Pour enregistrer les modifications Cliquer dans la page modifier puis : CTRL + S
+
+Pour relancer le site web aller dans Terminal en bas de cette fenêtre :
+CTRL + c puis tapper : streamlit run app.py
+Aller dans Port passer la souris sur le lien en bas et cliquer sur le rond(ouvrir dans un navigateur)
+Si la page web ne s'affiche pas : vérifier dans visibilité que c'est public
+
+Pour ouvrir le site web dans l'editeur aller dans Port en bas :
+Aller dans Port passer la souris sur le lien en bas et cliquer sur le rectangle(aperçu dans l'éditeur)
+
+modifier sur code space puis tester avec terminal : streamlit run app.py
+ensuite envoyer les modifications avec ce text saisi dans terminal "en un seul bloc" :
+git add .
+git commit -m "Description de la modification"
+git push origin main
+
+Publication sur Streamlit Community Cloud
+Ouvrez : https://share.streamlit.io
+Connectez-vous avec votre compte GitHub.
+Cliquez sur New app.
+Sélectionnez :
+Repository : dbidah/Simulations
+Branch : main
+Main file path : app.py
+Cliquez sur Deploy.
+
+Publication sur Streamlit Community Cloud
+Ouvrez : https://share.streamlit.io
+Connectez-vous avec votre compte GitHub.
+Cliquez sur New app.
+Sélectionnez :
+Repository : dbidah/Simulations
+Branch : main
+Main file path : app.py
+Cliquez sur Deploy.
+Redémarrer l'application sur Streamlit : en face de simulations.principal.app.py , cliquer sur ... et choisir redémarrer

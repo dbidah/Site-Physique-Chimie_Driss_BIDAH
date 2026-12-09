@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Électricité</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background:#f4f6f9;
+    text-align:center;
+    margin:0;
+    padding:20px;
+}
+
+h1{
+    color:#0d47a1;
+    margin-bottom:10px;
+}
+
+.intro{
+    max-width:800px;
+    margin:auto;
+    margin-bottom:30px;
+}
+
+.grille{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:20px;
+}
+
+.carte{
+    background:white;
+    width:250px;
+    padding:20px;
+    border-radius:15px;
+    box-shadow:0 4px 10px rgba(0,0,0,0.15);
+}
+
+.carte h3{
+    color:#1565c0;
+}
+
+.btn{
+    display:inline-block;
+    margin-top:10px;
+    padding:10px 20px;
+    text-decoration:none;
+    color:white;
+    background:#1976d2;
+    border-radius:8px;
+}
+
+.btn:hover{
+    background:#0d47a1;
+}
+
+.retour{
+    background:#4caf50;
+    margin-top:40px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>⚡ Électricité</h1>
+
+<p class="intro">
+Choisissez le chapitre à étudier.
+</p>
+
+<div class="grille">
+
+    <div class="carte">
+        <h3>🔌 Courant électrique</h3>
+        <p>Intensité du courant électrique et utilisation de l'ampèremètre.</p>
+        <a href="#" class="btn">Ouvrir</a>
+    </div>
+
+    <div class="carte">
+        <h3>🔋 Tension électrique</h3>
+        <p>Mesure de la tension et utilisation du voltmètre.</p>
+        <a href="#" class="btn">Ouvrir</a>
+    </div>
+
+    <div class="carte">
+        <h3>🧮 association_resistances</h3>
+        <p>Montages série et dérivation.</p>
+        <a href="association_resistances/index.html" class="btn">Ouvrir</a>
+    </div>
+
+    <div class="carte">
+        <h3>📐 Loi d'Ohm</h3>
+        <p>Relation entre U, I et R.</p>
+        <a href="#" class="btn">Ouvrir</a>
+    </div>
+
+</div>
+
+<br>
+
+<a href="../codes_python_physique.html" class="btn retour">
+← Retour à la Physique
+</a>
+
+</body>
+</html>

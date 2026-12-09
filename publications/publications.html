@@ -1,0 +1,1072 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Publications scientifiques - Driss BIDAH</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#0f172a,#1e293b);
+    color:white;
+    line-height:1.7;
+}
+
+.container{
+    max-width:1200px;
+    margin:auto;
+    padding:40px 20px;
+}
+
+header{
+    text-align:center;
+    margin-bottom:60px;
+}
+
+header h1{
+    font-size:3rem;
+    margin-bottom:15px;
+}
+
+header p{
+    color:#cbd5e1;
+    font-size:1.1rem;
+}
+
+.stats{
+    display:flex;
+    justify-content:center;
+    gap:30px;
+    flex-wrap:wrap;
+    margin:40px 0 60px;
+}
+
+.stat-card{
+    background:rgba(255,255,255,0.08);
+    padding:20px 30px;
+    border-radius:15px;
+    text-align:center;
+    min-width:180px;
+}
+
+.stat-card h2{
+    color:#60a5fa;
+    font-size:2rem;
+}
+
+.timeline{
+    position:relative;
+    max-width:1000px;
+    margin:auto;
+}
+
+.timeline::before{
+    content:"";
+    position:absolute;
+    left:30px;
+    top:0;
+    width:4px;
+    height:100%;
+    background:#3b82f6;
+}
+
+.publication{
+    position:relative;
+    margin-left:80px;
+    margin-bottom:40px;
+    background:rgba(255,255,255,0.08);
+    border-radius:20px;
+    padding:25px;
+    box-shadow:0 8px 20px rgba(0,0,0,0.3);
+}
+
+.publication::before{
+    content:"";
+    position:absolute;
+    left:-63px;
+    top:28px;
+    width:22px;
+    height:22px;
+    border-radius:50%;
+    background:#60a5fa;
+    border:4px solid white;
+}
+
+.year{
+    display:inline-block;
+    background:#2563eb;
+    padding:6px 12px;
+    border-radius:10px;
+    font-weight:bold;
+    margin-bottom:15px;
+}
+
+.publication h2{
+    margin-bottom:15px;
+}
+
+.details{
+    color:#d1d5db;
+    margin-bottom:15px;
+}
+
+.resume{
+    color:#f1f5f9;
+    text-align:justify;
+}
+
+.links{
+    margin-top:20px;
+}
+
+.btn{
+    display:inline-block;
+    text-decoration:none;
+    color:white;
+    padding:8px 16px;
+    border-radius:10px;
+    margin-right:10px;
+    margin-top:10px;
+    transition:0.3s;
+    border:none;
+    cursor:pointer;
+}
+
+.btn-doi{
+    background:#2563eb;
+}
+
+.btn-text,
+.btn-pdf{
+    color:#fff;
+    border:none;
+    padding:8px 16px;
+    border-radius:5px;
+    text-decoration:none;
+    display:inline-block;
+}
+
+.btn-text{
+    background:#198754;
+}
+
+.btn-text:hover{
+    background:#157347;
+}
+
+.btn-pdf{
+    background:#dc3545;
+}
+
+.btn-pdf:hover{
+    background:#bb2d3b;
+}
+
+
+.inactive-btn{
+    background:#64748b;
+    cursor:not-allowed;
+    opacity:0.7;
+}
+
+.modal{
+    display:none;
+    position:fixed;
+    z-index:9999;
+    left:0;
+    top:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.8);
+    overflow:auto;
+}
+
+.modal-content{
+    background:#1e293b;
+    color:white;
+    margin:5% auto;
+    padding:30px;
+    width:85%;
+    max-width:900px;
+    border-radius:20px;
+    box-shadow:0 20px 40px rgba(0,0,0,0.5);
+}
+
+.modal-content h2{
+    color:#60a5fa;
+    margin-bottom:20px;
+}
+
+.close{
+    float:right;
+    font-size:35px;
+    cursor:pointer;
+}
+
+footer{
+    text-align:center;
+    margin-top:60px;
+    color:#94a3b8;
+}
+
+@media(max-width:768px){
+
+.timeline::before{
+    left:15px;
+}
+
+.publication{
+    margin-left:45px;
+}
+
+.publication::before{
+    left:-33px;
+}
+
+header h1{
+    font-size:2rem;
+}
+
+}
+
+</style>
+</head>
+<script>
+
+function openResume1(){
+    document.getElementById("resumeModal1").style.display = "block";
+}
+
+function closeResume1(){
+    document.getElementById("resumeModal1").style.display = "none";
+}
+
+function openResume2(){
+    document.getElementById("resumeModal2").style.display = "block";
+}
+
+function closeResume2(){
+    document.getElementById("resumeModal2").style.display = "none";
+}
+
+function openResume3(){
+    document.getElementById("resumeModal3").style.display = "block";
+}
+
+function closeResume3(){
+    document.getElementById("resumeModal3").style.display = "none";
+}
+function openResume4(){
+    document.getElementById("resumeModal4").style.display = "block";
+}
+
+function closeResume4(){
+    document.getElementById("resumeModal4").style.display = "none";
+}
+function openResume5(){
+    document.getElementById("resumeModal5").style.display = "block";
+}
+function openResume6(){
+    document.getElementById("resumeModal6").style.display = "block";
+}
+
+function closeResume6(){
+    document.getElementById("resumeModal6").style.display = "none";
+}
+function closeResume5(){
+    document.getElementById("resumeModal5").style.display = "none";
+}
+
+function openResume7(){
+    document.getElementById("resumeModal7").style.display = "block";
+}
+
+function closeResume7(){
+    document.getElementById("resumeModal7").style.display = "none";
+}
+
+function openResume8(){
+    document.getElementById("resumeModal8").style.display = "block";
+}
+
+function closeResume8(){
+    document.getElementById("resumeModal8").style.display = "none";
+}
+
+window.onclick = function(event){
+
+    const modals = [
+    "resumeModal1",
+    "resumeModal2",
+    "resumeModal3",
+    "resumeModal4",
+    "resumeModal5",
+    "resumeModal6",
+    "resumeModal7",
+    "resumeModal8"
+];
+
+    modals.forEach(function(id){
+
+        const modal = document.getElementById(id);
+
+        if(event.target === modal){
+            modal.style.display = "none";
+        }
+
+    });
+
+}
+function openFullText1() {
+    document.getElementById("fullText1").style.display = "block";}
+function closeFullText1() {
+    document.getElementById("fullText1").style.display = "none";}
+
+function openFullText4() {
+    document.getElementById("fullText4").style.display = "block";}
+function closeFullText4() {
+    document.getElementById("fullText4").style.display = "none";}
+
+function openFullText5() {
+    document.getElementById("fullText5").style.display = "block";}
+function closeFullText5() {
+    document.getElementById("fullText5").style.display = "none";}
+
+function openFullText8() {
+    document.getElementById("fullText8").style.display = "block";}
+function closeFullText8() {
+    document.getElementById("fullText8").style.display = "none";}
+</script>
+<body>
+
+<div class="container">
+
+<header>
+
+<h1>📚 Publications scientifiques</h1>
+
+<p>
+Huit publications internationales portant sur les formes galéniques,
+les matrices polymériques et les mécanismes de libération contrôlée
+des médicaments, réalisées entre 1990 et 1997.
+</p>
+
+<div style="margin-top:30px;">
+<a href="../index.html" class="btn btn-home">
+← Retour à l'accueil
+</a>
+</div>
+
+</header>
+
+<div class="stats">
+
+<div class="stat-card">
+<h2>8</h2>
+<p>Publications</p>
+</div>
+
+<div class="stat-card">
+<h2>1990-1997</h2>
+<p>Années de recherche</p>
+</div>
+
+<div class="stat-card">
+<h2>3</h2>
+<p>Revues internationales</p>
+</div>
+
+</div>
+
+<div class="timeline">
+<!-- Publication 1 -->
+
+<div class="publication">
+
+    <div class="year">1990</div>
+
+    <h2>
+        Kinetics of in vitro release of sodium salicylate dispersed in Gelucire
+    </h2>
+
+    <p class="details">
+        <strong>Auteurs :</strong> D. Bidah, J.M. Vergnaud<br>
+        <strong>Revue :</strong> International Journal of Pharmaceutics<br>
+        <strong>Volume :</strong> 58(3) - Pages 215-220
+    </p>
+
+    <p class="resume">
+        Cette étude analyse la cinétique de libération du salicylate de sodium
+        dispersé dans une matrice lipidique de type Gelucire.
+    </p>
+
+    <div class="links">
+
+    <button class="btn btn-doi"
+            onclick="openResume1()">
+        📖 Résumé
+    </button>
+
+	<button class="btn btn-text"
+        onclick="window.open('pdf/Publication1Fran.pdf', '_blank')">
+    	✅ Texte en français
+	</button>
+
+    <a href="pdf/Publication1Ang.pdf"
+   target="_blank"
+   class="btn-pdf">
+   📄 PDF original
+</a>
+
+
+</div>
+
+
+</div>
+
+<!-- Publication 2 -->
+
+<div class="publication">
+
+    <div class="year">1991</div>
+
+    <h2>
+        Dosage Forms with a Polymer Matrix and a Swelling Polymer
+    </h2>
+
+    <p class="details">
+        <strong>Auteurs :</strong> D. Bidah, J.M. Vergnaud<br>
+        <strong>Revue :</strong> International Journal of Pharmaceutics<br>
+        <strong>Volume :</strong> 77(2-3) - Pages 81-87
+    </p>
+
+    <p class="resume">
+        Développement d'une forme galénique associant une matrice polymérique
+        et un polymère gonflant afin d'adapter la libération du médicament.
+    </p>
+
+    <div class="links">
+
+        <button class="btn btn-doi"
+                onclick="openResume2()">
+            📖 Résumé
+        </button>
+
+	<button class="btn btn-text"
+        onclick="window.open('pdf/Publication2Fran.pdf', '_blank')">
+    	✅ Texte en français
+	</button>
+
+    <a href="pdf/Publication2Ang.pdf"
+   target="_blank"
+   class="btn-pdf">
+   📄 PDF original
+</a>
+
+    </div>
+
+</div>
+
+<!-- Publication 3 -->
+
+<div class="publication">
+
+    <div class="year">1991</div>
+
+    <h2>
+        Dosage Forms with a Core Made of a Swelling Polymer and a Polymer Matrix with an Erodible Shell
+    </h2>
+
+    <p class="details">
+        <strong>Auteurs :</strong> D. Bidah, J.M. Vergnaud<br>
+        <strong>Revue :</strong> Journal of Polymer Engineering<br>
+        <strong>Volume :</strong> 10(4) - Pages 269-288
+    </p>
+
+    <p class="resume">
+        Étude d'un système à noyau gonflant associé à une enveloppe érodable
+        permettant de contrôler les mécanismes de diffusion et d'érosion.
+    </p>
+
+    <div class="links">
+
+        <button class="btn btn-doi"
+                onclick="openResume3()">
+            📖 Résumé
+        </button>
+
+	<button class="btn btn-text"
+        onclick="window.open('pdf/Publication3Fran.pdf', '_blank')">
+    	✅ Texte en français
+	</button>
+
+    <a href="pdf/Publication3Ang.pdf"
+   target="_blank"
+   class="btn-pdf">
+   📄 PDF original
+</a>
+
+    </div>
+
+</div>
+<!-- Publication 4 -->
+
+<div class="publication">
+
+    <div class="year">1991</div>
+
+    <h2>
+        New Oral Dosage Form Based on Two Polymers:
+        Gelucire and Sumikagel
+    </h2>
+
+    <p class="details">
+        <strong>Auteurs :</strong> D. Bidah, J.M. Vergnaud<br>
+        <strong>Revue :</strong> International Journal of Pharmaceutics<br>
+        <strong>Volume :</strong> 72(1) - Pages 35-41
+    </p>
+
+    <p class="resume">
+        Nouvelle forme galénique associant Gelucire et Sumikagel
+        afin d'améliorer la cinétique de libération des principes actifs
+        dans le tractus gastro-intestinal.
+    </p>
+
+    <div class="links">
+
+        <button class="btn btn-doi"
+        onclick="openResume4()">
+    📖 Résumé
+</button>
+
+	<button class="btn btn-text"
+        onclick="window.open('pdf/Publication4Fran.pdf', '_blank')">
+    	✅ Texte en français
+	</button>
+
+
+    <a href="pdf/Publication4Ang.pdf"
+   target="_blank"
+   class="btn-pdf">
+   📄 PDF original
+</a> 
+
+
+    </div>
+
+</div>
+
+<!-- Publication 5 -->
+
+<div class="publication">
+
+    <div class="year">1992</div>
+
+    <h2>
+        Diffusional Process of Drug Delivery from a Dosage Form with a Gelucire Matrix
+    </h2>
+
+    <p class="details">
+        <strong>Auteurs :</strong> D. Bidah, E.M. Ouriemchi, J.M. Vergnaud<br>
+        <strong>Revue :</strong> International Journal of Pharmaceutics<br>
+        <strong>Volume :</strong> 80(2-3) - Pages 145-149
+    </p>
+
+    <p class="resume">
+        Analyse expérimentale et théorique des mécanismes de diffusion
+        des principes actifs à travers une matrice de Gelucire.
+    </p>
+
+    <div class="links">
+
+        <button class="btn btn-doi"
+                onclick="openResume5()">
+            📖 Résumé
+        </button>
+
+	<button class="btn btn-text"
+        onclick="window.open('pdf/Publication5Fran.pdf', '_blank')">
+    	✅ Texte en français
+	</button>
+
+    <a href="pdf/Publication5Ang.pdf"
+   target="_blank"
+   class="btn-pdf">
+   📄 PDF original
+</a>
+
+    </div>
+
+</div>
+
+<!-- Publication 6 -->
+
+<div class="publication">
+
+    <div class="year">1994</div>
+
+    <h2>
+        Pharmaceutical Dosage Form for Controlled Intestinal
+        Delivery of a Drug Soluble in Gastric Fluid and
+        Poorly Soluble in Intestinal Fluid
+    </h2>
+
+    <p class="details">
+        <strong>Auteurs :</strong>
+        E.M. Ouriemchi, A. Bakhouya,
+        D. Bidah et al.<br>
+
+        <strong>Revue :</strong>
+        Journal of Polymer Engineering<br>
+
+        <strong>Volume :</strong>
+        13(1) - Pages 73-85
+    </p>
+
+    <p class="resume">
+        Forme pharmaceutique destinée à favoriser
+        l'administration contrôlée des médicaments
+        dans l'intestin tout en limitant leur libération
+        prématurée dans l'estomac.
+    </p>
+
+    <div class="links">
+
+        <button class="btn btn-doi"
+        onclick="openResume6()">
+    📖 Résumé
+</button>
+
+	<button class="btn btn-text"
+        onclick="window.open('pdf/Publication6Fran.pdf', '_blank')">
+    	✅ Texte en français
+	</button>
+
+    <a href="pdf/Publication6Ang.pdf"
+   target="_blank"
+   class="btn-pdf">
+   📄 PDF original
+</a>
+
+    </div>
+
+</div>
+<!-- Publication 7 -->
+
+<div class="publication">
+
+    <div class="year">1994</div>
+
+    <h2>
+        Process of Drug Delivery from Oral Dosage Forms
+        with a Polymer Matrix Made of Gelucires
+    </h2>
+
+    <p class="details">
+        <strong>Auteurs :</strong>
+        A. Bakhouya, D. Bidah, J.M. Vergnaud<br>
+
+        <strong>Revue :</strong>
+        Journal of Polymer Engineering<br>
+
+        <strong>Volume :</strong>
+        13(4) - Pages 249-260
+    </p>
+
+    <p class="resume">
+        Étude du rôle du Gelucire dans les mécanismes de diffusion
+        et le contrôle de la libération de principes actifs
+        à partir de formes galéniques orales.
+    </p>
+
+    <div class="links">
+
+        <button class="btn btn-doi"
+                onclick="openResume7()">
+            📖 Résumé
+        </button>
+
+	<button class="btn btn-text"
+        onclick="window.open('pdf/Publication7Fran.pdf', '_blank')">
+    	✅ Texte en français
+	</button>
+    <a href="pdf/Publication7Ang.pdf"
+   target="_blank"
+   class="btn-pdf">
+   📄 PDF original
+</a>
+
+    </div>
+
+</div>
+
+<!-- Publication 8 -->
+
+<div class="publication">
+
+    <div class="year">1997</div>
+
+    <h2>
+        Process of Drug Release with Oral Dosage Forms
+        with a Lipidic Gelucire Matrix
+    </h2>
+
+    <p class="details">
+        <strong>Auteurs :</strong>
+        A. Ainaoui,
+        E.M. Ouriemchi,
+        D. Bidah,
+        M.K. El Amrani,
+        J.M. Vergnaud<br>
+
+        <strong>Revue :</strong>
+        Journal of Polymer Engineering<br>
+
+        <strong>Volume :</strong>
+        17(3) - Pages 245-255
+    </p>
+
+    <p class="resume">
+        Analyse des mécanismes de diffusion et de transfert
+        contrôlant la libération de médicaments à partir
+        de matrices lipidiques de Gelucire.
+    </p>
+
+    <div class="links">
+
+        <button class="btn btn-doi"
+                onclick="openResume8()">
+            📖 Résumé
+        </button>   
+
+	<button class="btn btn-text"
+        onclick="window.open('pdf/Publication8Fran.pdf', '_blank')">
+    	✅ Texte en français
+	</button>
+
+    <a href="pdf/Publication8Ang.pdf"
+   target="_blank"
+   class="btn-pdf">
+   📄 PDF original
+</a>
+
+    </div>
+
+</div>
+
+</div>
+
+<footer>
+© Driss BIDAH - Tous droits réservés - Publications scientifiques internationales
+</footer>
+<!-- ========================================================= -->
+<!-- RESUME PUBLICATION 1 -->
+<!-- ========================================================= -->
+
+<div id="resumeModal1" class="modal">
+<div class="modal-content">
+
+<span class="close" onclick="closeResume1()">&times;</span>
+
+<h2>Forme galénique contenant le principe actif dispersé dans la Gélucire</h2>
+
+<p><strong>Titre :</strong> Forme galénique contenant le principe actif dispersé dans la Gélucire</p>
+
+<p><strong>Résumé</strong></p>
+
+<p>
+Cette étude porte sur la modélisation de la cinétique de libération d’un principe actif incorporé dans une matrice de Gélucire. Alors que les travaux antérieurs se sont principalement intéressés aux systèmes dans lesquels la Gélucire est utilisée comme excipient ou comme enveloppe d’une forme galénique conventionnelle, peu d’études fondamentales ont été consacrées à la compréhension des mécanismes de libération lorsque le principe actif est directement dispersé dans la Gélucire.
+</p>
+
+<p>
+Un modèle théorique fondé sur l’érosion de la forme galénique a été développé. Ce modèle repose sur l’hypothèse que la vitesse d’érosion est proportionnelle à la surface externe de la bille, conduisant à une équation reliant la masse de principe actif libérée au temps. L’influence de deux paramètres majeurs a été examinée : la dimension de la forme galénique et le rapport entre le volume du milieu de dissolution et celui de la forme galénique.
+</p>
+
+<p>
+La validité du modèle a été évaluée à travers trois séries d’expériences : deux essais réalisés avec des formes galéniques de masses différentes (210 mg et 95 mg) en maintenant un rapport constant entre les volumes du liquide et de la forme galénique, ainsi qu’un troisième essai effectué dans des conditions de rapport volumique différent.
+</p>
+
+<p>
+Les résultats montrent que le modèle reproduit avec précision les cinétiques expérimentales lorsque le rapport volume du liquide/volume de la forme galénique est élevé. Dans le cas d’un rapport plus faible, l’accord entre les prédictions théoriques et les données expérimentales demeure satisfaisant jusqu’à environ 75 % de libération du principe actif. L’analyse des données met également en évidence l’existence d’une constante cinétique K (min⁻¹), dont la valeur reste identique pour les deux premiers essais mais diminue lorsque les conditions expérimentales modifient significativement le rapport des volumes.
+</p>
+
+<p>
+Ces travaux démontrent la pertinence d’un modèle basé sur l’érosion pour décrire la libération d’un principe actif dispersé dans la Gélucire. Ils soulignent également l’influence déterminante des conditions expérimentales, en particulier du rapport entre les volumes du milieu de dissolution et de la forme galénique, sur la constante cinétique et la qualité de l’ajustement du modèle.
+</p>
+
+</div>
+</div>
+
+<!-- ========================================================= -->
+<!-- RESUME PUBLICATION 2 -->
+<!-- ========================================================= -->
+
+<div id="resumeModal2" class="modal">
+<div class="modal-content">
+
+<span class="close" onclick="closeResume2()">&times;</span>
+
+<h2>Publication 2 – Gelucire, Drogue et Sumikagel</h2>
+
+<p><strong>Résumé</strong></p>
+
+<p>
+Cette étude vise à améliorer la cinétique de libération d’un principe actif dispersé dans une matrice de Gélucire par l’incorporation d’un polymère gonflant, le Sumikagel. Les travaux antérieurs avaient montré que la libération du principe actif était principalement contrôlée par l’érosion de la Gélucire, limitant ainsi les possibilités d’ajustement du profil de libération.
+</p>
+
+<p>
+Le principe de la formulation repose sur la capacité du Sumikagel à présenter un gonflement plus important dans le liquide intestinal que dans le liquide gastrique. Cette propriété devait permettre d’augmenter l’érosion de la forme galénique et donc la vitesse de libération du principe actif au niveau intestinal, où sa solubilité est plus élevée.
+</p>
+
+<p>
+Les résultats montrent que la présence de Sumikagel a peu d’effet dans le milieu gastrique. En revanche, dans le liquide intestinal, l’érosion de la matrice et la vitesse de libération du principe actif augmentent fortement. La libération devient pratiquement constante pendant une grande partie du processus.
+</p>
+
+<p>
+Les simulations du transit gastro-intestinal confirment que le transfert de la forme galénique vers le milieu intestinal entraîne une accélération significative de la libération. Cet effet est d’autant plus marqué que le temps de séjour dans l’estomac est court.
+</p>
+
+<p>
+Cette étude démontre l’intérêt de l’association Gelucire–Sumikagel pour optimiser l’administration orale de principes actifs et adapter leur libération aux différentes conditions physiologiques du tube digestif.
+</p>
+</div>
+</div>
+
+<!-- ========================================================= -->
+<!-- RESUME PUBLICATION 3 -->
+<!-- ========================================================= -->
+
+<div id="resumeModal3" class="modal">
+<div class="modal-content">
+
+<span class="close" onclick="closeResume3()">&times;</span>
+
+<h2>Publication 3 – Eudragit, Drogue et Sumikagel</h2>
+
+<p><strong>Titre :</strong> Forme galénique avec noyau en Eudragit-Drogue - Sumikagel et enveloppe de Gélucire</p>
+<p><strong>Résumé</strong></p>
+
+<p>
+Cette étude examine une forme galénique composée d’une matrice d’Eudragit contenant un principe actif et un polymère gonflant, le Sumikagel. L’objectif est d’augmenter la vitesse de libération du médicament tout en conservant les mécanismes de diffusion caractéristiques des matrices polymériques.
+</p>
+
+<p>
+Les travaux montrent qu’il est possible de suivre simultanément la cinétique d’absorption du liquide et la cinétique de libération du principe actif. Les transferts de matière sont essentiellement gouvernés par la diffusion, aussi bien pour l’entrée du liquide que pour la sortie du médicament.
+</p>
+
+<p>
+La présence de Sumikagel entraîne une augmentation notable de la vitesse de libération dans le liquide gastrique et une augmentation encore plus importante dans le liquide intestinal. Des profils de concentration ont été établis afin de caractériser l’évolution des transferts de matière dans la forme galénique.
+</p>
+
+<p>
+Les simulations du transit gastro-intestinal mettent en évidence une accélération de la libération après le passage dans le milieu intestinal. Cet effet est renforcé lorsque le temps de séjour dans le milieu gastrique est réduit.
+</p>
+
+<p>
+Les résultats confirment l’intérêt du Sumikagel comme agent gonflant pour améliorer les performances des systèmes matriciels à base d’Eudragit destinés à la libération contrôlée des médicaments.
+</p>
+
+</div>
+</div>
+<!-- ========================================================= -->
+<!-- RESUME PUBLICATION 4 -->
+<!-- ========================================================= -->
+
+<div id="resumeModal4" class="modal">
+<div class="modal-content">
+
+<span class="close" onclick="closeResume4()">&times;</span>
+
+<h2>
+Publication 4 – New Oral Dosage Form Based on Two Polymers:
+Gelucire and Sumikagel
+</h2>
+
+<p><strong>Résumé</strong></p>
+
+<p>
+Cette étude présente et évalue une nouvelle forme galénique destinée à l’administration orale. La formulation consiste à disperser le principe actif dans une matrice de Gelucire associée à une faible quantité d’un polymère gonflant, le Sumikagel®.
+</p>
+
+<p>
+Le Gelucire joue le rôle d’une matrice polymérique érodable présentant une vitesse d’érosion relativement faible. Le Sumikagel, quant à lui, possède la propriété de gonfler à des degrés variables selon le pH du milieu dans lequel il est immergé. Cette caractéristique permet de modifier le comportement de désintégration et de libération de la forme pharmaceutique.
+</p>
+
+<p>
+Les résultats expérimentaux montrent que les formes galéniques se désintègrent complètement en moins d’une heure dans une solution aqueuse de pH 8. Malgré cette désintégration rapide, la vitesse de libération du principe actif reste pratiquement constante pendant toute la durée du processus.
+</p>
+
+<p>
+Dans un milieu acide simulant les conditions gastriques (pH 1,2), la libération du principe actif est correctement décrite par un modèle de diffusion transitoire. Le comportement observé met en évidence l’influence déterminante du pH sur les mécanismes de gonflement, d’érosion et de transport du médicament.
+</p>
+
+<p>
+Une simulation du transit gastro-intestinal a également été réalisée à l’aide d’essais in vitro. L’étude, menée à la fois sur les plans expérimental et théorique, confirme l’intérêt de l’association Gelucire–Sumikagel pour développer des systèmes de délivrance orale capables d’adapter la libération du principe actif aux différentes conditions physiologiques du tube digestif.
+</p>
+
+</div>
+</div>
+<!-- ========================================================= -->
+<!-- RESUME PUBLICATION 5 -->
+<!-- ========================================================= -->
+
+<div id="resumeModal5" class="modal">
+<div class="modal-content">
+
+<span class="close" onclick="closeResume5()">&times;</span>
+
+<h2>
+Diffusional Process of Drug Delivery from a Dosage Form with a Gelucire Matrix
+</h2>
+
+<p>
+Cet article décrit une étude portant sur des formes pharmaceutiques capables de délivrer le principe actif à une vitesse contrôlée, celui-ci étant dispersé dans le <strong>Gelucire</strong>, qui joue le rôle d’une matrice, en milieu gastrique synthétique.
+</p>
+
+<p>
+Le processus de libération du médicament peut être décrit sur la base d’un mécanisme de transport diffusif en considérant une diffusivité constante.
+</p>
+
+<p>
+Des solutions analytiques sont proposées pour les deux situations suivantes :
+</p>
+
+<ul>
+    <li>
+        le cas où le volume du liquide est suffisamment grand par rapport à la quantité de médicament contenue dans la forme pharmaceutique pour pouvoir être considéré comme infini ;
+    </li>
+    <li>
+        le cas où le volume du liquide est suffisamment faible par rapport à la quantité de médicament pour devoir être considéré comme fini.
+    </li>
+</ul>
+
+<p>
+Dans les deux cas, les solutions analytiques fournissent une description très satisfaisante du processus de libération du médicament à partir d’une forme pharmaceutique utilisant une matrice de Gelucire.
+</p>
+
+</div>
+</div>
+<!-- ========================================================= -->
+<!-- RESUME PUBLICATION 6 -->
+<!-- ========================================================= -->
+
+<div id="resumeModal6" class="modal">
+<div class="modal-content">
+
+<span class="close" onclick="closeResume6()">&times;</span>
+
+<h2>
+Pharmaceutical Dosage Form for Controlled Intestinal Delivery of a Drug Soluble in Gastric Fluid and Poorly Soluble in Intestinal Fluid
+</h2>
+
+<p><strong>Résumé</strong></p>
+
+<p>
+Cette étude s'intéresse au développement d'une forme pharmaceutique capable d'assurer la libération contrôlée dans l'intestin d'un principe actif soluble dans le liquide gastrique mais peu soluble dans le liquide intestinal. Une telle problématique est particulièrement importante lorsque l'on cherche à limiter la dissolution précoce du médicament dans l'estomac afin d'améliorer son efficacité thérapeutique au niveau intestinal.
+</p>
+
+<p>
+Pour atteindre cet objectif, les auteurs ont proposé une nouvelle formulation dans laquelle le principe actif est dispersé dans un mélange de deux polymères : le Gelucire et le Sumikagel. Le Gelucire constitue une matrice relativement stable, tandis que le Sumikagel possède des propriétés de gonflement fortement dépendantes du milieu environnant.
+</p>
+
+<p>
+Les résultats montrent que dans le liquide gastrique, le Sumikagel ne gonfle que modérément alors que le Gelucire conserve sa stabilité. En revanche, dans le liquide intestinal, le gonflement du Sumikagel devient beaucoup plus important. Cette forte expansion entraîne la dispersion progressive de la matrice de Gelucire et favorise ainsi la libération du principe actif dans la région cible du tractus digestif.
+</p>
+
+<p>
+L'étude met en évidence l'intérêt de l'association Gelucire-Sumikagel pour contrôler le site de libération des médicaments. Cette approche permet de réduire la délivrance prématurée dans l'estomac et de favoriser une administration plus efficace au niveau intestinal.
+</p>
+
+<p>
+Ces travaux démontrent qu'une combinaison judicieuse de polymères aux propriétés complémentaires constitue une stratégie prometteuse pour la conception de nouvelles formes galéniques à libération ciblée et contrôlée.
+</p>
+
+</div>
+</div>
+<!-- ========================================================= -->
+<!-- RESUME PUBLICATION 7 -->
+<!-- ========================================================= -->
+
+<div id="resumeModal7" class="modal">
+<div class="modal-content">
+
+<span class="close" onclick="closeResume7()">&times;</span>
+
+<h2>
+Process of Drug Delivery from Oral Dosage Forms with a Polymer Matrix Made of Gelucires
+</h2>
+
+<p><strong>Résumé</strong></p>
+
+<p>
+La Gélucire est fréquemment utilisée comme matrice polymérique pour la préparation de formes pharmaceutiques orales à libération contrôlée. Dans d’autres cas, une enveloppe de Gélucire entoure le noyau de la forme galénique afin d’obtenir une vitesse de libération constante du principe actif.
+</p>
+
+<p>
+Les Gélucires sont essentiellement caractérisés par leur point de fusion et leur balance hydrophile-lipophile (HLB). Cette étude analyse la cinétique de libération du médicament lorsque la Gélucire est utilisée comme matrice, pour différentes valeurs de HLB comprises entre 1 et 13.
+</p>
+
+<p>
+Les résultats montrent que le mécanisme de libération dépend fortement de la valeur du HLB. Pour des valeurs de HLB de 1 ou 2, correspondant à des propriétés fortement lipophiles, le processus est contrôlé par une diffusion transitoire avec un coefficient de diffusion constant.
+</p>
+
+<p>
+En revanche, pour une valeur de HLB égale à 13, caractéristique d’un comportement hydrophile, le processus de libération est principalement gouverné par l’érosion de la matrice.
+</p>
+
+<p>
+L’étude met ainsi en évidence l’influence déterminante des propriétés physicochimiques de la Gélucire sur les mécanismes de transport et de libération du principe actif. Ces résultats contribuent à l’optimisation de la conception des formes galéniques orales à libération contrôlée basées sur les différentes familles de Gélucires.
+</p>
+
+</div>
+</div>
+
+<!-- ========================================================= -->
+<!-- RESUME PUBLICATION 8 -->
+<!-- ========================================================= -->
+
+<div id="resumeModal8" class="modal">
+<div class="modal-content">
+
+<span class="close" onclick="closeResume8()">&times;</span>
+
+<h2>
+Process of Drug Release with Oral Dosage Forms with a Lipidic Gelucire Matrix
+</h2>
+
+<p><strong>Résumé</strong></p>
+
+<p>
+Cette étude s’intéresse au processus de libération d’un principe actif à partir de formes galéniques constituées d’une matrice lipidique de Gelucire dans laquelle le médicament est dispersé. L’objectif est de mieux comprendre les mécanismes de transfert responsables de la libération contrôlée du principe actif.
+</p>
+
+<p>
+Le modèle proposé repose sur trois hypothèses principales. Premièrement, le liquide de dissolution dissout le principe actif avec lequel il entre en contact et occupe progressivement l’espace précédemment occupé par celui-ci. Deuxièmement, le médicament diffuse vers l’extérieur de la forme galénique à travers le liquide présent dans la matrice. Troisièmement, le coefficient de diffusion du principe actif varie de manière exponentielle en fonction de la concentration du liquide absorbé dans la forme galénique.
+</p>
+
+<p>
+Ces hypothèses sont fondées sur plusieurs observations expérimentales. Aucune modification significative des dimensions de la forme galénique n’est observée au cours du processus de libération. Par ailleurs, la quantité totale de médicament libérée après une longue durée est supérieure à celle prédite par un modèle utilisant un coefficient de diffusion constant.
+</p>
+
+<p>
+Les calculs théoriques réalisés à partir de ce modèle ont été comparés aux résultats obtenus expérimentalement lors d’essais in vitro. Les auteurs observent un excellent accord entre les courbes calculées et les cinétiques de libération mesurées expérimentalement.
+</p>
+
+<p>
+Ces résultats confirment la validité du modèle proposé pour décrire les mécanismes de diffusion et de transfert de matière dans les matrices lipidiques de Gelucire. L’étude apporte ainsi une meilleure compréhension des phénomènes gouvernant la libération contrôlée des médicaments et contribue à l’optimisation de nouvelles formes galéniques orales à base de Gelucire.
+</p>
+
+</div>
+</div>
+</div>
+

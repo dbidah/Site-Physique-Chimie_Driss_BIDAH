@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Driss BIDAH</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Arial, sans-serif;}
+body{
+    background:linear-gradient(135deg,#0f172a,#1e293b);
+    color:white;
+    min-height:100vh;
+}
+.container{
+    max-width:1200px;
+    margin:auto;padding:40px 20px;
+}
+h1{ 
+    font-size:3rem;
+    margin-bottom:15px;
+    text-align:center;
+}
+.subtitle{
+font-size:1.2rem;
+    color:#cbd5e1;
+    text-align:center;
+    margin-bottom:40px;
+    line-height:1.8;
+}
+.bio{
+    max-width:950px;
+    margin:0 auto 60px auto;
+    padding:30px;
+    background:rgba(255,255,255,0.08);
+    backdrop-filter:blur(10px);
+    border-radius:20px;
+    box-shadow:0 8px 20px rgba(0,0,0,0.3);
+    color:#e5e7eb;
+    line-height:1.9;
+    font-size:1.05rem;
+    text-align:justify;
+}
+
+.bio p{
+    margin-bottom:15px;
+}
+.cards{
+    display:flex;
+    gap:30px;
+    justify-content:center;
+    flex-wrap:wrap;
+}
+.card{
+    width:350px;
+    background:rgba(255,255,255,0.08);
+    backdrop-filter:blur(10px);
+    border-radius:20px;
+    padding:35px;
+    transition:0.3s;
+    box-shadow:0 8px 20px rgba(0,0,0,0.3);
+    text-align:center;
+}
+
+.card:hover{
+    transform:translateY(-10px);
+}
+
+.icon{
+    font-size:4rem;
+    margin-bottom:20px;
+}
+
+.card h2{
+    margin-bottom:15px;
+}
+.card p{
+    color:#d1d5db;
+    margin-bottom:25px;
+    line-height:1.6;
+}
+.btn{
+    display:inline-block;
+    text-decoration:none;
+    padding:12px 25px;
+    border-radius:10px;
+    font-weight:bold;
+    color:white;
+    transition:0.3s;
+}
+.btn-simu{
+    background:#dc2626;
+}
+.btn-pub{
+    background:#16a34a;
+}
+.btn-these{
+    background: #ea580c;
+}
+.btn-python{
+    background:#f59e0b;
+    width:180px;
+    display:inline-block;
+}
+.btn-python:hover{
+ background:#d97706;
+}
+.btn-physique{
+    background:#2563eb;
+}
+
+.btn-physique:hover{
+    background:#b91c1c;
+}
+.btn:hover{
+    opacity:0.9;
+}
+footer{
+    margin-top:60px;
+    text-align:center;
+    color:#94a3b8;
+    font-size:0.95rem;
+}
+@media(max-width:768px){
+    h1{
+        font-size:2.2rem;
+    }
+    .subtitle{
+        font-size:1rem;
+    }
+    .card{
+        width:100%;
+        max-width:400px;
+    }
+}
+</style>
+</head>
+<body>
+<div class="container">
+    <h1>Driss BIDAH</h1>
+    <p class="subtitle">
+        Docteur en Chimie des Matériaux<br>
+        Passionné par la transmission des sciences à travers la recherche et les simulations interactives.
+    </p>
+    <div class="bio">
+        <p>
+            Driss BIDAH est docteur en Chimie des Matériaux et ancien chercheur au
+            Laboratoire de Chimie Industrielle de l'Université Jean Monnet de
+            Saint-Étienne.
+        </p>
+        <p>
+            Auteur de six publications scientifiques internationales, ses travaux
+            de recherche ont porté sur les formes galéniques, les matrices
+            polymériques et les systèmes de libération contrôlée des médicaments.
+        </p>
+        <p>
+            Passionné par l'enseignement des sciences, la modélisation numérique
+            et la programmation Python appliquée à la Physique-Chimie, il développe
+            aujourd'hui des simulations interactives destinées à faciliter la
+            compréhension des phénomènes physiques et chimiques.
+        </p>
+        <p>
+            Cette plateforme est le fruit d'une double expérience de chercheur et
+            d'enseignant, avec pour objectif de rendre l'apprentissage des sciences
+            plus visuel, interactif et accessible.
+        </p>
+    </div>
+    <div class="cards">
+<!-- Programmes Python -->
+<div class="card">
+    <div class="icon">🐍</div>
+
+    <h2>Programmes <br>Python</h2>
+
+    <p>
+        Explorez les codes Python développés pour des
+        activités interactives<br> la modélisation
+        numérique <br>et l'enseignement de la
+        Physique-Chimie.
+    </p>
+
+<a class="btn btn-python" href="Python_chimie/codes_python_chimie.html">
+    Chimie
+</a>
+
+    <br><br>
+
+    <a class="btn btn-python btn-physique"
+   href="Python_physique/codes_python_physique.html">
+    Physique
+</a>
+
+</div>
+    <!-- Simulations -->
+    <div class="card">
+        <div class="icon">🧪</div>
+        <h2>Simulations pédagogiques</h2>
+        <p>
+            Découvrez des simulations interactives de Physique‑Chimie
+            développées en html et Streamlit pour faciliter
+            l'apprentissage et la compréhension des concepts scientifiques.
+        </p>
+<a class="btn btn-python" href="Python_chimie/codes_python_chimie.html">
+    Chimie
+</a>
+
+    <br><br>
+
+    <a class="btn btn-python btn-physique"
+   href="Python_physique/codes_python_physique.html">
+    Physique
+</a>
+        <!--<a class="btn btn-simu" href="Simulations/simulationshtml/simulations_physique/simulations_physique.html.html">
+    Ouvrir les simulations
+</a>-->
+    </div>
+    <!-- Publications -->
+    <div class="card">
+        <div class="icon">📚</div>
+        <h2>Travaux <br>de recherches</h2>
+        <p>
+            Consultez <br>Les résumés et le texte intégral en PDF
+	    <br>
+	    des Publications internationales
+	    <br>
+	    et du Memoire de Thèse de Doctorat.
+        </p>
+        <a
+        class="btn btn-pub"
+        href="publications/publications.html">
+            Publications
+        </a>
+<br><br>
+	<a
+        class="btn btn-these"
+        href="Doctorat/doctorat.html">
+            Thèse Doctorat
+        </a>
+    </div>
+</div>
+    <footer>
+        © Driss BIDAH - Sciences, Recherche et Innovation
+    </footer>
+</div>
+</body>
+</html>
