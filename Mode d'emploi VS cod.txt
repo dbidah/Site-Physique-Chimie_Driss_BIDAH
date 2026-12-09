@@ -1,0 +1,54 @@
+j'ai modifié index.html. comment enregistrer et déployer la nouvelle version
+D'après ta capture, tu as déjà fait un git push -u origin principal, mais le terminal affiche :
+
+
+
+Everything up-to-date
+Cela signifie que Git n'a détecté aucun nouveau commit à envoyer. Tu as probablement modifié index.html sans enregistrer ou sans créer un nouveau commit.
+
+Dans VS Code :
+
+1. Enregistrer le fichier
+Ctrl + S
+Vérifie que le point blanc à côté de l'onglet index.html disparaît.
+2. Vérifier les fichiers modifiés
+Dans le terminal :
+
+
+
+git status
+Tu devrais voir quelque chose comme :
+
+
+
+modified: index.html
+3. Ajouter les modifications
+
+
+git add index.html
+ou tout le projet :
+
+
+
+git add .
+4. Créer un commit
+
+
+git commit -m "Mise à jour de la page d'accueil"
+ 
+5. Envoyer sur GitHub
+
+
+git push origin principal
+6. Si tu utilises GitHub Pages
+Le site se met généralement à jour automatiquement après le push. Attends 1 à 2 minutes puis actualise :
+
+
+
+https://drisbidah.github.io/Site-Physique-Chimie_Driss_BIDAH/
+Si git status affiche "nothing to commit, working tree clean", alors montre-moi le résultat exact de :
+
+
+
+git status
+et je te dirai précisément pourquoi la nouvelle version n'est pas déployée.
