@@ -132,97 +132,132 @@ button:disabled{
 </head>
 
 <body>
+<div class="identite">
+    <h2>Identification</h2>
+    <label>Nom :</label>
+    <input type="text" id="nom" placeholder="Votre nom">
+    <label>Prénom :</label>
+    <input type="text" id="prenom" placeholder="Votre prénom">
+</div>
 
 <div class="container">
 
 <h1>⚛️ Exercice Python : Structure de l'atome</h1>
 
 <div class="consigne">
-Complétez ces informations afin de fournir au code Python les données nécessaires à son exécution, puis cliquez sur
-<b>Valider mes réponses</b>.
-<br>
-Vous disposez de <b>3 essais</b> maximum. Après le troisième essai, la correction sera affichée.
+	Complétez ces informations afin de fournir au code Python les formules nécessaires à son exécution.
+	<br>
+ 	Cliquez ensuite sur : <b>Valider mes réponses</b>.
+	<br>
+	Vous disposez de <b>3 essais</b> maximum. Après le troisième essai, la correction sera affichée.
+	<br>
+ 	Cliquez ensuite sur : <b>Télécharger le code</b>.
 </div>
+
 <!-- Constitution de l'atome -->
 <div class="code">
-<h>Par quelles lettres désigne-t-on le nombre de chacune des particules ci-dessous ?</h>
-<div class="ligne">
- Nombre de protons d'un atome :
- <input id="rep1">
- <span id="corr1" class="corr"></span>
-</div>
-<div class="ligne">
-Nombre de nucléons d'un atome : <input id="rep2">
-<span id="corr2" class="corr"></span>
-</div>
-<div class="ligne">
-En déduire le nombre de neutrons de l'atome N = <input id="rep3">
-<span id="corr3" class="corr"></span>
-</div>
-<div class="ligne">
-Nombre d'électrons de l'atome : <input id="rep4">
-<span id="corr4" class="corr"></span>
-</div>
-<!-- Masse de l'atome -->
-<h>Exprimer les masses ci-dessous en fonction de mp:masse(proton), mn:masse(neutron) et me:masse(électron) :</h>
-<div class="ligne">
- Masse du noyau : <input id="rep5">
-<span id="corr5" class="corr"></span>
-</div>
-<div class="ligne">
- Masse de l'atome : <input id="rep6">
-<span id="corr6" class="corr"></span>
-</div>
-<!-- Charge de l'atome -->
-<h>Exprimer les charges des particules ci-dessous en fonction de la charge élémentaire notée e :</h>
-<div class="ligne">
- Charge d'un proton : <input id="rep7">
-<span id="corr7" class="corr"></span>
-</div>
-<div class="ligne">
- Charge d'un neutron : <input id="rep8">
-<span id="corr8" class="corr"></span>
-</div>
-<div class="ligne">
- Charge d'un électron : : <input id="rep9">
-<span id="corr9" class="corr"></span>
-</div>
-<div class="ligne">
- En déduire la charge du noyau : <input id="rep10">
-<span id="corr10" class="corr"></span>
-</div>
-<div class="ligne">
- En déduire la charge de l'atome : <input id="rep11">
-<span id="corr11" class="corr"></span>
-</div>
+	<p>Par quelles lettres désigne-t-on le nombre de chacune des particules ci-dessous ?</p>
+	Nombre de protons d'un atome :
+	<input id="rep1">
+	<span id="corr1" class="corr"></span>
+
+
+	Nombre de nucléons d'un atome : 
+	<input id="rep2">
+	<span id="corr2" class="corr"></span>
+
+	En déduire le nombre de neutrons de l'atome N =
+	<input id="rep3">
+	<span id="corr3" class="corr"></span>
+
+
+	Nombre d'électrons de l'atome : 
+	<input id="rep4">
+	<span id="corr4" class="corr"></span>
+
+	<!-- Masse de l'atome -->
+	<p>Exprimer les masses ci-dessous en fonction de mp:masse(proton), mn:masse(neutron) et me:masse(électron) :</p>
+
+	Masse du noyau :
+	<input id="rep5">
+	<span id="corr5" class="corr"></span>
+
+	Masse de l'atome : 
+	<input id="rep6">
+	<span id="corr6" class="corr"></span>
+
+	<!-- Charge de l'atome -->
+	<p>Exprimer les charges des particules ci-dessous en fonction de la charge élémentaire notée e :</p>
+
+ 	Charge d'un proton : 
+	<input id="rep7">
+	<span id="corr7" class="corr"></span>
+
+
+	Charge d'un neutron : 
+	<input id="rep8">
+	<span id="corr8" class="corr"></span>
+
+ 	Charge d'un électron : : 
+	<input id="rep9">
+	<span id="corr9" class="corr"></span>
+
+	En déduire la charge du noyau : 
+	<input id="rep10">
+	<span id="corr10" class="corr"></span>
+
+
+	En déduire la charge de l'atome : 
+	<input id="rep11">
+	<span id="corr11" class="corr"></span>
+
 </div>
 <div class="zone-boutons">
-    <button onclick="verifier()">
-        Valider mes réponses
-    </button>
-    <button id="btnTelecharger"
-            disabled
-            onclick="telechargerCode()">
-        Télécharger le code
-    </button>
+	<button id="btnValider" onclick="verifier()">
+    	Valider mes réponses
+	</button>
+	<button id="btnScore"
+        disabled
+        onclick="window.location.href='resultat_TP_atome_score.html'">
+    	Afficher le score
+	</button>
 </div>
 
-
 <div id="resultat"></div>
-
 <div id="correction"></div>
 </div>
 
 <script>
-localStorage.removeItem("atomeValide");
-localStorage.removeItem("atomeTelecharge");
+// Nouvelle session du TP
+localStorage.removeItem("score_QCM_Req");
+
+// Signaler une nouvelle session
+localStorage.setItem("nouvelle_session_TP", "1");
+
+// Enregistrer la date de début du TP
+localStorage.setItem("debut_session_TP", Date.now().toString());
+
 let essais = 0;
 function nettoyer(chaine){
     return chaine
         .replace(/\s+/g,'')
         .toLowerCase();
 }
-function verifier(){
+function verifier() {
+
+    const nom = document.getElementById("nom").value.trim();
+    const prenom = document.getElementById("prenom").value.trim();
+
+    // Vérifier que le nom ET le prénom sont renseignés
+    if (nom === "" || prenom === "") {
+        alert("⚠️ Vous devez renseigner votre nom ET votre prénom avant de continuer.");
+        return;
+    }
+
+    // Enregistrer l'identité
+    localStorage.setItem("nom", nom);
+    localStorage.setItem("prenom", prenom);
+
     essais++;
 const rep1 = nettoyer(document.getElementById("rep1").value);
 const rep2 = nettoyer(document.getElementById("rep2").value);
@@ -326,77 +361,62 @@ if(essais >= 3){
   "✅ Z*e+Z*(-e)";
  }
 }
+let score = 0;
 
-console.log(erreurs);
-const score = 11 - erreurs.length;
+if(rep1 === "z") score += 1;
+if(rep2 === "a") score += 1;
+if(rep3 === "a-z") score += 1;
+if(rep4 === "z") score += 1;
+if(rep5 === "z*mp+(a-z)*mn") score += 1;
+if(rep6 === "z*mp+(a-z)*mn+z*me") score += 1;
+if(rep7 === "+e") score += 1;
+if(rep8 === "0") score += 1;
+if(rep9 === "-e") score += 1;
+if(rep10=== "z*e") score += 1;
+if(rep11 === "z*e+z*(-e)") score += 1;
+    
+if(erreurs.length === 0 || essais >= 3){
+    localStorage.setItem("score_QCM_Req", score);
+    }
 
-    let resultat =
-        document.getElementById("resultat");
+let resultat = document.getElementById("resultat");
 
 if(erreurs.length === 0){
-
-    resultat.className="succes";
+ document.getElementById("btnValider").disabled = true;
+ document.getElementById("btnScore").disabled = false;
 
     resultat.innerHTML =
     "✅ Félicitations ! Toutes les réponses sont correctes."
-    + "<br><br>Le bouton « Télécharger le code » est maintenant disponible.";
+ + "<br><br>Le bouton « Afficher le score » est maintenant disponible.";
 
-    document.getElementById("btnTelecharger").disabled = false;
-
-    return; // ← très important
+ return;
 }
 
-    let reste = 3 - essais;
+let reste = 3 - essais;
 
-    if(essais < 3){
+if (essais < 3) {
 
-        resultat.className="erreur";
+    resultat.className = "erreur";
+    resultat.innerHTML =
+    `❌ Essai ${essais} sur 3. Certaines réponses sont incorrectes. Il vous reste ${reste} tentative(s).`;
 
-        resultat.innerHTML =
-    `❌ Essai ${essais} sur 3. Certaines réponses sont incorrectes :  Il vous reste ${reste} tentative(s).`;
+    return;
+}
 
+// Seulement au troisième essai
+
+localStorage.setItem("ReqValide","oui");
+
+document.getElementById("btnValider").disabled = true;
+document.getElementById("btnScore").disabled = false;
+
+resultat.className = "erreur";
+resultat.innerHTML =
+`❌ Trois essais utilisés.<br><br>
+Votre score : <b>${score} / 11</b>
+✅ Vous pouvez maintenant afficher votre score.`;
     }
-    else{
-	localStorage.setItem("atomeValide","oui");
-        resultat.className="erreur";
-
-        resultat.innerHTML =
-    `❌ Trois essais utilisés. Votre score : <b>${score} / 11</b>`;
-
-	document.getElementById("btnTelecharger").disabled = false;
-
-
-
-    }
-}
-window.onload = function(){
-
- document.getElementById("btnTelecharger").disabled = true;
-
-}
-
-function telechargerCode() {
-
- const a = document.createElement("a");
-
- a.href = "atome.py";
-
- a.download = "atome.py";
-
- document.body.appendChild(a);
-
- a.click();
-
- document.body.removeChild(a);
-
- localStorage.setItem("atomeTelecharge","oui");
-
-window.location.href = "telechargement_atome.html";
-
-}
-
 
 </script>
-
 </body>
 </html>

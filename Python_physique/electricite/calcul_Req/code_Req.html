@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<title>Exercice Associociation des résistances</title>
+
+<style>
+
+body{
+    background:#0f172a;
+    color:white;
+    font-family:Consolas, monospace;
+    padding:30px;
+}
+
+.container{
+    max-width:1000px;
+    margin:auto;
+}
+
+h1{
+    text-align:center;
+    margin-bottom:20px;
+}
+
+.consigne{
+    background:#1e293b;
+    padding:20px;
+    border-radius:10px;
+    margin-bottom:25px;
+    line-height:1.8;
+}
+
+.code{
+    background:#111827;
+    padding:25px;
+    border-radius:10px;
+    border:1px solid #374151;
+
+    height:450px;
+    overflow-y:auto;
+}
+
+.ligne{
+    margin:8px 0;
+}
+
+input{
+    width:250px;
+    padding:6px;
+    font-family:Consolas, monospace;
+    font-size:15px;
+}
+
+.zone-boutons{
+    display:flex;
+    justify-content:space-between;
+    position:sticky;
+    bottom:0;
+    background:#0f172a;
+    padding:15px 0;
+    margin-top:15px;
+}
+
+button{
+    margin-top:25px;
+    padding:12px 25px;
+    border:none;
+    border-radius:8px;
+    background:#2563eb;
+    color:white;
+    cursor:pointer;
+    font-size:16px;
+}
+
+button:hover{
+    background:#1d4ed8;
+}
+
+button:disabled{
+    background:#6b7280;
+    cursor:not-allowed;
+    opacity:0.6;
+}
+#resultat{
+    margin-top:25px;
+    padding:15px;
+    border-radius:10px;
+    font-weight:bold;
+}
+
+.succes{
+    background:#14532d;
+}
+
+.erreur{
+    background:#7f1d1d;
+}
+
+.correction{
+    background:#1e293b;
+    margin-top:20px;
+    padding:20px;
+    border-radius:10px;
+}
+
+.corr{
+ color:red;
+ font-weight:bold;
+ margin-left:10px;
+}
+
+.code::-webkit-scrollbar{
+    width:10px;
+}
+
+.code::-webkit-scrollbar-track{
+    background:#0f172a;
+}
+
+.code::-webkit-scrollbar-thumb{
+    background:#2563eb;
+    border-radius:5px;
+}
+
+.code::-webkit-scrollbar-thumb:hover{
+    background:#1d4ed8;
+}
+</style>
+</head>
+
+<body>
+
+<div class="identite">
+    <h2>Identification</h2>
+    <label>Nom :</label>
+    <input type="text" id="nom" placeholder="Votre nom">
+    <label>Prénom :</label>
+    <input type="text" id="prenom" placeholder="Votre prénom">
+</div>
+
+<div class="container">
+
+<h1>⚛️ Associations de résistances</h1>
+
+<div class="consigne">
+	Complétez ces informations afin de fournir au code Python les formules nécessaires à son exécution.
+	<br>
+ 	Cliquez ensuite sur : <b>Valider mes réponses</b>.
+	<br>
+	Vous disposez de <b>3 essais</b> maximum. Après le troisième essai, la correction sera affichée.
+	<br>
+ 	Cliquez ensuite sur : <b>Télécharger le code</b>.
+</div>
+
+<div class="code">
+	<p>Une résistance électrique R se mesure en :
+	<input id="rep1">
+	<span id="corr1" class="corr"></span>
+	
+
+	<p>Une conductance électrique G se mesure en :
+	<input id="rep2">
+	<span id="corr2" class="corr"></span>
+	
+
+	<p>Exprimez la conductance G en fonction la résistance R :
+	G = <input id="rep3">
+	<span id="corr3" class="corr"></span>
+	
+
+	<p>Exprimez la réssistance équivalente des associations ci-dessous :</p>
+	
+	<p>R1 et R2 sont montées en série :
+	Req = <input id="rep4">
+ 	<span id="corr4" class="corr"></span>
+	
+
+	
+	<p>R1 et R2 sont montées en parallèle : 
+	Req =  <input id="rep5">
+	<span id="corr5" class="corr"></span>
+	
+
+	
+	<p>Montage mixte 1 : (R1_R2)//R3 : 
+	Req = <input id="rep6">
+	<span id="corr6" class="corr"></span>
+	
+
+	
+	<p>Montage mixte 2 : (R1//R2)_R3 Req = 
+	<input id="rep7">
+	<span id="corr7" class="corr"></span>
+	
+</div>
+
+<div class="zone-boutons">
+	<button id="btnValider" onclick="verifier()">
+    	Valider mes réponses
+	</button>
+	<button id="btnScore"
+        disabled
+        onclick="window.location.href='resultat_TP_Req_score.html'">
+    	Afficher le score
+	</button>
+</div>
+
+<div id="resultat"></div>
+<div id="correction"></div>
+</div>
+
+<script>
+// Nouvelle session du TP
+localStorage.removeItem("score_QCM_Req");
+
+// Signaler une nouvelle session
+localStorage.setItem("nouvelle_session_TP", "1");
+
+// Enregistrer la date de début du TP
+localStorage.setItem("debut_session_TP", Date.now().toString());
+
+let essais = 0;
+function nettoyer(chaine){
+    return chaine
+        .replace(/\s+/g,'')
+        .toLowerCase();
+}
+function verifier() {
+
+    const nom = document.getElementById("nom").value.trim();
+    const prenom = document.getElementById("prenom").value.trim();
+
+    // Vérifier que le nom ET le prénom sont renseignés
+    if (nom === "" || prenom === "") {
+        alert("⚠️ Vous devez renseigner votre nom ET votre prénom avant de continuer.");
+        return;
+    }
+
+    // Enregistrer l'identité
+    localStorage.setItem("nom", nom);
+    localStorage.setItem("prenom", prenom);
+
+    essais++;
+    const rep1 = nettoyer(document.getElementById("rep1").value);
+    const rep2 = nettoyer(document.getElementById("rep2").value);
+    const rep3 = nettoyer(document.getElementById("rep3").value);
+    const rep4 = nettoyer(document.getElementById("rep4").value);
+    const rep5 = nettoyer(document.getElementById("rep5").value);
+    const rep6 = nettoyer(document.getElementById("rep6").value);
+    const rep7 = nettoyer(document.getElementById("rep7").value);
+
+    for(let i=1; i<=7; i++){
+        document.getElementById("corr"+i).innerHTML = "";
+    }
+
+    let erreurs = [];
+
+    if(rep1 !== "ohm" && rep1 !== "ω"){
+        erreurs.push("Question 1");
+        if(essais >= 3){
+            document.getElementById("corr1").innerHTML = "✅ Ohm";
+        }
+    }
+
+    if(rep2 !== "siemens" && rep2 !== "s"){
+        erreurs.push("Question 2");
+        if(essais >= 3){
+            document.getElementById("corr2").innerHTML = "✅ Siemens";
+        }
+    }
+
+    if(rep3 !== "1/r"){
+        erreurs.push("Question 3");
+        if(essais >= 3){
+            document.getElementById("corr3").innerHTML = "✅ 1/R";
+        }
+    }
+
+    if(rep4 !== "r1+r2"){
+        erreurs.push("Question 4");
+        if(essais >= 3){
+            document.getElementById("corr4").innerHTML = "✅ R1+R2";
+        }
+    }
+
+    if(rep5 !== "1/(1/r1+1/r2)"){
+        erreurs.push("Question 5");
+        if(essais >= 3){
+            document.getElementById("corr5").innerHTML = "✅ 1/(1/R1+1/R2)";
+        }
+    }
+
+    if(rep6 !== "1/(1/(r1+r2)+1/r3)"){
+        erreurs.push("Question 6");
+        if(essais >= 3){
+            document.getElementById("corr6").innerHTML = "✅ 1/(1/(R1+R2)+1/R3)";
+        }
+    }
+
+    if(rep7 !== "1/(1/r1+1/r2)+r3"){
+        erreurs.push("Question 7");
+        if(essais >= 3){
+            document.getElementById("corr7").innerHTML = "✅ 1/(1/R1+1/R2)+R3";
+        }
+    }
+
+    let score = 0;
+
+if(rep1 === "ohm" || rep1 === "ω") score += 1;
+if(rep2 === "siemens" || rep2 === "s") score += 1;
+if(rep3 === "1/r") score += 1;
+if(rep4 === "r1+r2") score += 1;
+
+if(rep5 === "1/(1/r1+1/r2)") score += 2;
+if(rep6 === "1/(1/(r1+r2)+1/r3)") score += 2;
+if(rep7 === "1/(1/r1+1/r2)+r3") score += 2;
+
+if(erreurs.length === 0 || essais >= 3){
+    localStorage.setItem("score_QCM_Req", score);
+    }
+
+let resultat = document.getElementById("resultat");
+
+if(erreurs.length === 0){
+ document.getElementById("btnValider").disabled = true;
+ document.getElementById("btnScore").disabled = false;
+
+ resultat.className = "succes";
+ resultat.innerHTML =
+ "✅ Félicitations ! Toutes les réponses sont correctes."
+ + "<br><br>Le bouton « Afficher le score » est maintenant disponible.";
+
+ return;
+}
+
+let reste = 3 - essais;
+
+if (essais < 3) {
+
+    resultat.className = "erreur";
+    resultat.innerHTML =
+    `❌ Essai ${essais} sur 3. Certaines réponses sont incorrectes. Il vous reste ${reste} tentative(s).`;
+
+    return;
+}
+
+// Seulement au troisième essai
+
+localStorage.setItem("ReqValide","oui");
+
+document.getElementById("btnValider").disabled = true;
+document.getElementById("btnScore").disabled = false;
+
+resultat.className = "erreur";
+resultat.innerHTML =
+`❌ Trois essais utilisés.<br><br>
+Votre score : <b>${score} / 10</b>
+✅ Vous pouvez maintenant afficher votre score.`;
+    }
+</script>
+
+</body>
+</html>

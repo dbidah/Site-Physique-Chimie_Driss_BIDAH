@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head><meta name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure" content="Made with AI">
+<meta charset="UTF-8">
+<meta name="date-score-python" content="1797489125465">
+<meta name="score-python" content="10">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Résultat final du TP atome</title>
+
+<style>
+
+body{
+    font-family:Arial,sans-serif;
+    background:#f3f6fb;
+    color:#18243a;
+    margin:0;
+    padding:24px;
+}
+
+main{
+    max-width:640px;
+    margin:36px auto;
+    background:white;
+    padding:30px;
+    border-radius:16px;
+    box-shadow:0 8px 25px #1a2c4a18;
+}
+
+h1{
+    text-align:center;
+    color:#174b91;
+}
+
+.ligne{
+    display:flex;
+    justify-content:space-between;
+    padding:17px 0;
+    border-bottom:1px solid #dbe3ef;
+}
+
+.total{
+    background:#e6f1ff;
+    border-radius:10px;
+    padding:18px;
+    margin-top:22px;
+    font-size:1.2rem;
+    font-weight:bold;
+    display:flex;
+    justify-content:space-between;
+}
+
+.telechargement{
+    text-align:center;
+    margin-top:40px;
+    margin-bottom:10px;
+}
+
+.btn-download{
+    background:#f97316;
+    color:white;
+    border:none;
+    padding:18px 35px;
+    font-size:18px;
+    font-weight:bold;
+    border-radius:12px;
+    cursor:pointer;
+    box-shadow:0 4px 12px rgba(0,0,0,0.25);
+    transition:0.3s;
+}
+
+.btn-download:hover{
+    background:#ea580c;
+    transform:scale(1.05);
+}
+</style>
+
+</head>
+
+<body>
+
+<main>
+<div class="eleve">
+    <strong>Élève :</strong>
+    <span id="nomComplet"></span>
+</div>
+
+
+<h1 id="titreResultat"></h1>
+
+<div class="ligne">
+    <span>QCM HTML</span>
+    <strong id="qcm">Non disponible</strong>
+</div>
+
+<div class="ligne">
+    <span>Programme Python</span>
+    <strong id="python">Non disponible</strong>
+</div>
+
+<div class="total">
+    <span>Score total</span>
+    <span id="total">En attente</span>
+</div>
+
+<div class="telechargement" id="zoneTelechargement">
+    <button class="btn-download" onclick="telechargerCode()">
+        📥 Télécharger le programme Python
+    </button>
+</div>
+
+</main>
+
+<script>
+const scorePython = localStorage.getItem("scorePython");
+window.addEventListener("load", () => {
+    const zoneTelechargement =
+        document.getElementById("zoneTelechargement");
+
+    if (scorePython !== null &&
+        scorePython !== "" &&
+        Number.isFinite(Number(scorePython))) {
+
+        zoneTelechargement.style.display = "none";
+    }
+});
+
+if (scorePython === null || scorePython === "") {
+    document.getElementById("titreResultat").textContent =
+        "Résultat partiel du TP atome";
+} else {
+    document.getElementById("titreResultat").textContent =
+        "Résultat final du TP atome";
+}
+
+const nom = localStorage.getItem("nom") || "";
+const prenom = localStorage.getItem("prenom") || "";
+
+document.getElementById("nomComplet").textContent =
+    prenom + " " + nom;
+const qcmStocke = localStorage.getItem("score_QCM_Req");
+const qcm = qcmStocke === null ? null : Number(qcmStocke);
+
+const scoreRecu = document.querySelector('meta[name="score-python"]').getAttribute("content");
+const python = scoreRecu === null || scoreRecu.trim() === "" ? null : Number(scoreRecu);
+
+const qcmValide =
+    qcm !== null &&
+    Number.isFinite(qcm) &&
+    qcm >= 0 &&
+    qcm <= 10;
+// Vérifier si une nouvelle session du TP a commencé
+const nouvelleSession = localStorage.getItem("nouvelle_session_TP") === "1";
+
+// Vérifier la validité du score Python
+// Date de début de la session HTML
+const debutSession = Number(
+    localStorage.getItem("debut_session_TP")
+);
+
+// Date d'enregistrement du score Python
+const metaDate = document.querySelector(
+    'meta[name="date-score-python"]'
+);
+
+const datePython = metaDate
+    ? Number(metaDate.getAttribute("content"))
+    : 0;
+
+// Vérifier que le score Python appartient à la session actuelle
+const pythonValide =
+    python !== null &&
+    Number.isFinite(python) &&
+    python >= 0 &&
+    python <= 10 &&
+    debutSession > 0 &&
+    datePython > 0 &&
+    datePython >= debutSession;
+
+if (pythonValide) {
+ document.getElementById("titreResultat").textContent =
+ "Résultat final du TP atome";
+} 
+else {
+ document.getElementById("titreResultat").textContent =
+ "Résultat partiel du TP atome";
+}
+if (pythonValide) {
+    document.getElementById("zoneTelechargement").style.display = "none";
+}
+
+if (qcmValide) {
+    document.getElementById("qcm").textContent = qcm + " / 10";
+}
+if (pythonValide) {
+ document.getElementById("python").textContent = python + " / 10";
+
+}
+if (qcmValide && pythonValide) {
+
+ const total = qcm + python;
+
+ document.getElementById("total").textContent =
+ total + " / 20";
+
+ // Envoyer les résultats une seule fois par session
+ const sessionId = localStorage.getItem("debut_session_TP");
+ const cleEnvoi = "resultat_envoye_TP_atome";
+
+ if (
+   nom.trim() !== "" &&
+   prenom.trim() !== "" &&
+   sessionId &&
+   localStorage.getItem(cleEnvoi) !== sessionId
+ ) {
+
+   const url =
+   "https://script.google.com/macros/s/AKfycby84p6QwdEeDqCBX3ziIa6LtdiEvdLcFkcNVc_J76WxI84jYWg_VWxQMoJvXAwtflTi/exec";
+
+   const donnees = new URLSearchParams();
+
+   donnees.append("nom", nom);
+   donnees.append("prenom", prenom);
+   donnees.append("scoreQCM", qcm);
+   donnees.append("scorePython", python);
+   donnees.append("total", total);
+
+	// Identifier le TP
+	donnees.append("tp", "atome");
+
+   fetch(url, {
+     method: "POST",
+     mode: "no-cors",
+     body: donnees
+   })
+   .then(() => {
+     localStorage.setItem(cleEnvoi, sessionId);
+     console.log("Demande d'envoi transmise");
+   })
+   .catch(error => {
+     console.error("Erreur d'envoi :", error);
+   });
+
+ }
+}
+
+function telechargerCode() {
+
+    const a = document.createElement("a");
+
+    a.href = "atome.py";
+    a.download = "atome.py";
+
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+}
+</script>
+
+</body>
+</html>
